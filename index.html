@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="Connect e.V. – Kinder- und Jugendclub in Saarbrücken. Kreativ, tolerant, offen und aktiv. Angebote in Bildung, Kultur, Sport und Begegnung." name="description"/>
+<title>Connect e.V. – Menschen verbinden. Zukunft gestalten.</title>
+<style>
+:root{
+ --green:#83bd18; --red:#e43b43; --blue:#349bd0; --purple:#a33d91;
+ --yellow:#f4c334; --orange:#f07822; --pink:#d83278;
+ --ink:#24242b; --muted:#666873; --paper:#fff; --soft:#f7f7f5;
+ --line:#e9e9e6; --radius:22px; --shadow:0 18px 55px rgba(27,30,38,.09);
+ --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+.announcement{background:#24242b;color:#fff;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand img{width:205px;height:auto}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:650}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--purple)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:13px 20px;font-weight:750;font-size:13px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.nav-cta,.btn-dark{background:var(--ink);color:#fff}
+.btn:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:20px}
+.hero{padding:78px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#6b6b72}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:16px 0 var(--yellow),32px 0 var(--blue);margin-right:30px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,5.3vw,72px);line-height:1.02;letter-spacing:-.055em;margin:22px 0}
+h1 .colorword{background:linear-gradient(90deg,var(--green),var(--blue),var(--purple),var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.7;color:#5e6069;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn-outline{border:1px solid #d9d9d6;background:#fff;color:var(--ink)}
+.hero-note{display:flex;gap:12px;align-items:center;margin-top:34px;color:#777;font-size:12px}
+.avatar-dots{display:flex}
+.avatar-dots i{width:23px;height:23px;border:2px solid #fff;border-radius:50%;display:block;margin-left:-6px}
+.avatar-dots i:first-child{margin-left:0;background:var(--green)}
+.avatar-dots i:nth-child(2){background:var(--purple)}.avatar-dots i:nth-child(3){background:var(--yellow)}.avatar-dots i:nth-child(4){background:var(--blue)}
+.hero-visual{position:relative;min-height:470px}
+.hero-photo{position:absolute;inset:12px 0 32px 38px;border-radius:34px;overflow:hidden;background:#e8e8e3;box-shadow:var(--shadow)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.logo-stamp{position:absolute;left:0;bottom:0;background:#fff;padding:18px;border-radius:20px;box-shadow:var(--shadow);width:190px}
+.logo-stamp img{width:100%}
+.float-card{position:absolute;right:-12px;top:38px;background:#fff;border-radius:17px;padding:14px 18px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
+.float-card span{display:block;color:#777;font-weight:500;font-size:11px}
+.color-strip{height:7px;background:linear-gradient(90deg,var(--green) 0 16%,var(--red) 16% 29%,var(--blue) 29% 43%,var(--purple) 43% 57%,var(--yellow) 57% 71%,var(--orange) 71% 85%,var(--pink) 85%)}
+.values{padding:18px 0 74px}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.value{padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.value b{font-size:17px;display:block;margin-bottom:4px}
+.value p{font-size:12px;color:var(--muted);margin:0}
+.value .bar{height:4px;width:34px;border-radius:10px;margin-bottom:16px}
+.section{padding:82px 0}
+.section.soft{background:var(--soft)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--purple)}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 0}
+.section-head p{max-width:390px;color:var(--muted);font-size:14px;margin:0}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
+.offer:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.offer-img{height:190px;overflow:hidden;background:#e9e9e5}
+.offer-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.offer:hover .offer-img img{transform:scale(1.04)}
+.offer-body{padding:22px}
+.tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#777;margin-bottom:9px}
+.offer h3{font-size:20px;letter-spacing:-.025em;margin:0 0 8px}
+.offer p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.text-link{font-size:12px;font-weight:800;border-bottom:1px solid var(--pink);padding-bottom:3px}
+.projects{display:grid;grid-template-columns:1.08fr .92fr;gap:20px}
+.project-feature{min-height:440px;position:relative;border-radius:26px;overflow:hidden;background:#30343a;color:#fff}
+.project-feature>img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.72}
+.project-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 75%)}
+.project-content{position:absolute;z-index:1;bottom:0;padding:30px}
+.project-content h3{font-size:32px;line-height:1.1;margin:10px 0}
+.project-content p{font-size:13px;color:rgba(255,255,255,.84);max-width:470px;margin-bottom:0}
+.project-side{display:grid;gap:18px}
+.project-small{display:grid;grid-template-columns:130px 1fr;gap:17px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:20px}
+.project-small img{width:130px;height:112px;object-fit:cover;border-radius:14px}
+.project-small h3{font-size:17px;margin:0 0 5px}
+.project-small p{font-size:12px;color:var(--muted);margin:0}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-visual{position:relative}
+.about-visual img{width:100%;height:430px;object-fit:cover;border-radius:28px}
+.about-visual:before{content:"";position:absolute;left:-12px;top:-12px;width:110px;height:110px;border-top:7px solid var(--yellow);border-left:7px solid var(--blue);border-radius:22px;z-index:-1}
+.about-copy p{color:var(--muted);font-size:14px}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:25px}
+.principle{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.principle b{font-size:13px;display:block}
+.principle span{font-size:11px;color:var(--muted)}
+.person{display:grid;grid-template-columns:.75fr 1.25fr;gap:45px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.person-portrait{height:320px;border-radius:20px;background:linear-gradient(135deg,#f7e9ef,#e9f2f5);display:flex;align-items:center;justify-content:center;color:#6c6870;text-align:center;padding:25px;font-size:12px}
+.person-portrait .initials{font-size:62px;font-weight:850;letter-spacing:-.08em;color:var(--purple);display:block}
+.person-copy h3{font-size:32px;margin:8px 0}
+.person-copy p{font-size:14px;color:var(--muted)}
+.person-note{padding:13px 16px;background:#faf5f8;border-left:3px solid var(--pink);border-radius:0 12px 12px 0;font-size:12px;color:#5c5860;margin:20px 0}
+.cta{background:#25252d;color:#fff;padding:58px 0;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;width:360px;height:360px;border:50px solid rgba(255,255,255,.05);border-radius:50%;right:-100px;top:-180px}
+.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:35px;position:relative;z-index:1}
+.cta h2{max-width:650px}
+.cta p{color:#c6c6cd;margin:12px 0 0;font-size:14px}
+.btn-color{background:linear-gradient(100deg,var(--green),var(--yellow),var(--pink));color:#24242b;white-space:nowrap}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-list{display:grid;gap:17px;margin-top:25px}
+.contact-item{display:flex;gap:13px;align-items:flex-start;font-size:13px}
+.contact-icon{width:38px;height:38px;border-radius:12px;background:#f6edf2;display:grid;place-items:center;flex:none}
+.contact-item small{display:block;color:var(--muted);font-size:11px}
+.contact-card{padding:28px;border-radius:22px;background:var(--soft);border:1px solid var(--line)}
+.contact-card h3{font-size:21px;margin-bottom:8px}
+.contact-card p{font-size:13px;color:var(--muted)}
+.contact-card .btn{margin-top:10px}
+footer{padding:35px 0 24px;border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.footer-logo{width:175px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#85858b}
+.mobile-panel{display:none}
+@media(max-width:900px){
+ .navlinks{gap:14px}.navlinks a{font-size:12px}.nav-cta{padding:11px 15px}
+ .hero-grid{gap:28px}.hero-visual{min-height:400px}.offer-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{gap:35px}.person{gap:25px}
+}
+@media(max-width:700px){
+ .container{width:min(var(--max),calc(100% - 32px))}
+ .announcement{font-size:10px}
+ .nav{height:70px}.brand img{width:165px}.navlinks,.nav-cta{display:none}.menu-btn{display:block}
+ .mobile-panel{position:absolute;top:70px;left:0;right:0;background:#fff;padding:14px 22px 22px;border-bottom:1px solid var(--line);box-shadow:0 15px 20px rgba(0,0,0,.06)}
+ .mobile-panel.open{display:grid;gap:15px}.mobile-panel a{font-size:14px;font-weight:700}
+ .hero{padding:52px 0 40px}.hero-grid{grid-template-columns:1fr;gap:28px}
+ h1{font-size:clamp(43px,12vw,62px)}.lead{font-size:16px}
+ .hero-visual{min-height:340px}.hero-photo{inset:5px 0 25px 22px;border-radius:25px}.logo-stamp{width:145px;padding:12px;border-radius:15px}.float-card{right:0;top:20px}
+ .values{padding-bottom:45px}.values-grid{grid-template-columns:1fr 1fr;gap:10px}.value{padding:16px}
+ .section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:15px}
+ .offer-grid{grid-template-columns:1fr}.offer-img{height:210px}
+ .projects{grid-template-columns:1fr}.project-feature{min-height:360px}.project-small{grid-template-columns:105px 1fr}.project-small img{width:105px;height:100px}
+ .about-grid{grid-template-columns:1fr;gap:28px}.about-visual img{height:300px}
+ .person{grid-template-columns:1fr;padding:18px;gap:22px}.person-portrait{height:220px}
+ .cta-inner{display:block}.cta .btn{margin-top:22px}
+ .contact-grid{grid-template-columns:1fr;gap:25px}
+ .footer-top,.footer-bottom{display:grid;gap:17px}.footer-links{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.funders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.funder{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;place-items:center;min-height:170px}.funder img{width:100%;height:160px;object-fit:contain}.social{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.social b{font-size:22px;color:#1877f2}.social svg{color:#c13584}.person-portrait{padding:0;overflow:hidden}.person-portrait img{width:100%;height:100%;object-fit:cover}.editor{position:fixed;bottom:14px;right:14px;z-index:100;display:flex;gap:8px}.editor button{background:#24242b;color:white;border:0;border-radius:12px;padding:10px;cursor:pointer}.editing img[data-photo]{outline:3px dashed #d83278;outline-offset:-3px;cursor:pointer;position:relative;z-index:3}.editing .project-feature:after{pointer-events:none}@media(max-width:700px){.funders{grid-template-columns:1fr 1fr}.funder{padding:10px}.funder img{height:110px}}
+.person-portrait{padding:0;overflow:hidden}.person-portrait img{width:100%;height:100%;object-fit:cover;object-position:center}.about-visual img{object-fit:contain;background:#f7f7f5}
+
+/* Compact transparent-brand navigation */
+header{background:rgba(255,255,255,.97);backdrop-filter:blur(16px);transition:box-shadow .2s,background .2s}
+header.scrolled{box-shadow:0 6px 24px rgba(36,36,43,.08);background:rgba(255,255,255,.96)}
+.nav{height:74px;gap:22px}.brand{display:flex;align-items:center;flex:none}.brand img{width:172px;height:auto;background:transparent;object-fit:contain}.navlinks{gap:22px}.navlinks a{white-space:nowrap}.nav-cta{white-space:nowrap}.announcement{padding:6px 16px}.hero-photo img{object-position:center}.hero-photo{background:#e8e8e3}.offer-img img{object-position:center}.about-visual img{object-fit:cover;object-position:25% center}.logo-stamp{padding:12px;width:175px}.logo-stamp img{border-radius:8px}
+@media(max-width:1000px){.navlinks{gap:12px}.brand img{width:145px}.nav{gap:14px}}
+@media(max-width:800px){.nav{height:64px}.brand img{width:142px}.navlinks,.nav-cta{display:none}.menu-btn{display:block}.mobile-panel{top:64px}.mobile-panel.open{display:grid;gap:15px}.mobile-panel a{font-size:14px;font-weight:700}}
+.project-small{grid-template-columns:130px minmax(0,1fr);min-width:0}.project-small>div{min-width:0;overflow-wrap:break-word}.project-small img{display:block;width:100%;height:112px;object-fit:cover}@media(max-width:700px){.project-small{grid-template-columns:105px minmax(0,1fr)}.project-small img{height:100px}}@media(max-width:360px){.project-small{grid-template-columns:1fr}.project-small img{height:160px}}
+
+.mission-intro{align-items:center}.mission-intro h2{margin-bottom:22px}.mission-intro h3{font-size:20px;margin:20px 0 8px}.mission-intro p{font-size:15px;line-height:1.75}.mission-focus{margin-top:54px}.mission-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}.mission-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-height:110px}.mission-item h3{font-size:15px;line-height:1.4;margin:12px 0 0;overflow-wrap:anywhere}.mission-mark{display:block;width:34px;height:5px;border-radius:8px}.mission-bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}.mission-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}.mission-panel h3{font-size:24px;line-height:1.2;margin:12px 0 16px}.mission-panel p{font-size:14px;color:var(--muted);margin:0}.membership{padding:12px 0;border-top:1px solid var(--line)}.membership b,.membership span{display:block}.membership b{font-size:14px}.membership span{font-size:12px;color:var(--muted)}.membership:last-of-type{margin-bottom:14px}@media(max-width:900px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.mission-bottom{grid-template-columns:1fr}.mission-panel{padding:20px}.mission-item{padding:16px}.mission-focus{margin-top:35px}}@media(max-width:360px){.mission-grid{grid-template-columns:1fr}}
+
+.cost-note{font-size:14px;font-weight:650;color:#385b22;margin:14px 0 0}.cost-label{display:inline-block;background:#edf5e6;color:#385b22;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:750;margin:0 0 8px}.project-content .cost-label{background:#fff;color:#385b22}.project-small .text-link,.project-content .text-link{display:inline-block;margin-top:10px}.project-content .text-link{color:#fff;border-color:#fff}.project-small .text-link{font-size:12px}.project-small{align-items:center}
+</style>
+</head>
+<body>
+<div class="announcement">KINDER- UND JUGENDCLUB IN SAARBRÜCKEN · KREATIV · TOLERANT · OFFEN · AKTIV</div>
+<header>
+<div class="container nav">
+<a aria-label="Connect Startseite" class="brand" href="#start"><img alt="Connect e.V. Logo" src="images/connect-header.png"/></a>
+<nav aria-label="Hauptnavigation" class="navlinks">
+<a href="#angebote">Angebote</a><a href="#projekte">Projekte</a><a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a>
+<a href="#unterstuetzung">Unterstützung</a></nav>
+<a class="nav-cta" href="#kontakt">Mitmachen <span>↗</span></a>
+<button aria-expanded="false" aria-label="Menü öffnen" class="menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+<nav aria-label="Mobile Navigation" class="mobile-panel" id="mobilePanel">
+<a href="#angebote" onclick="toggleMenu()">Angebote</a><a href="#projekte" onclick="toggleMenu()">Projekte</a><a href="#ueber-uns" onclick="toggleMenu()">Über uns</a><a href="#kontakt" onclick="toggleMenu()">Kontakt</a>
+<a href="#unterstuetzung">Unterstützung</a></nav>
+</header>
+<main id="start">
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">Kinder- und Jugendzentrum in Saarbrücken</div>
+<h1>Menschen verbinden.<br/><span class="colorword">Potenziale</span><br/>entfalten.</h1>
+<p class="lead">Connect e.V. ist ein Kinder- und Jugendzentrum in Saarbrücken. Unsere Arbeit verbindet außerschulische Bildung, Integration, Kultur, Freizeit und internationale Begegnung.</p>
+<p class="cost-note">Kostenfreie Angebote und geförderte Projekte für Kinder und Jugendliche.</p><div class="hero-actions"><a class="btn btn-dark" href="#angebote">Unsere Angebote entdecken <span>↗</span></a><a class="btn btn-outline" href="#ueber-uns">Connect kennenlernen</a></div><div class="social"><a class="btn btn-outline" href="https://www.facebook.com/search/top/?q=Connect%20e.V.%20Saarbr%C3%BCcken" rel="noopener" target="_blank" title="Connect auf Facebook suchen"> <b>f</b> Facebook</a><a class="btn btn-outline" href="https://www.instagram.com/" rel="noopener" target="_blank" title="Instagram – Profiladresse noch nicht bestätigt"> <svg fill="none" height="19" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="19"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8"></circle></svg> Instagram</a></div>
+<div class="hero-note"><div class="avatar-dots"><i></i><i></i><i></i><i></i></div><span>Offen für Kinder, Jugendliche und Familien in Saarbrücken.</span></div>
+</div>
+<div class="hero-visual">
+<div class="hero-photo"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" src="images/hero-new.jpg"/></div>
+<div class="float-card">KREATIV · TOLERANT<span>Offen für alle. Aktiv miteinander.</span></div>
+<div class="logo-stamp"><img alt="Connect Logo" src="images/connect-logo.png"/></div>
+</div>
+</div>
+</section>
+<div class="color-strip"></div>
+<section class="values">
+<div class="container values-grid">
+<div class="value"><div class="bar" style="background:var(--green)"></div><b>Kreativ</b><p>Ideen ausprobieren und Talente entdecken.</p></div>
+<div class="value"><div class="bar" style="background:var(--purple)"></div><b>Tolerant</b><p>Unterschiede respektieren und voneinander lernen.</p></div>
+<div class="value"><div class="bar" style="background:var(--yellow)"></div><b>Offen</b><p>Ein Ort, an dem jede und jeder willkommen ist.</p></div>
+<div class="value"><div class="bar" style="background:var(--blue)"></div><b>Aktiv</b><p>Gemeinsam gestalten, bewegen und mitmachen.</p></div>
+</div>
+</section>
+<section class="section soft" id="angebote">
+<div class="container">
+<div class="section-head"><div><div class="kicker">Was uns bewegt</div><h2>Unsere Angebote</h2></div><p>Informationen zur Teilnahme und zu möglichen Kosten erhältst du direkt bei uns.</p></div>
+<div class="offer-grid">
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/dance.jpg"/></div><div class="offer-body"><h3>Musik</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/creative.jpg"/></div><div class="offer-body"><h3>Kunst</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/creative.jpg"/></div><div class="offer-body"><h3>Bildung</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/activities.jpg"/></div><div class="offer-body"><h3>Frühförderung</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/outdoor.jpg"/></div><div class="offer-body"><h3>Sport</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="offer"><div class="offer-img"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/group.jpg"/></div><div class="offer-body"><h3>Elternarbeit</h3><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+</div><p style="font-size:12px;color:#666873;margin-top:12px">Die Fotos zeigen allgemeine Einblicke in das Vereinsleben.</p>
+</div>
+</section>
+<section class="section" id="projekte">
+<div class="container">
+<div class="section-head"><div><div class="kicker">Gemeinsam etwas bewegen</div><h2>Projekte, die verbinden.</h2></div><p>Connect entwickelt und begleitet Angebote, die junge Menschen stärken und Begegnungen ermöglichen.</p></div>
+<div class="projects">
+<article class="project-feature"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/creative.jpg"/><div class="project-content"><span class="tag" style="color:#fff">Kulturelle Bildung</span><h3>Schatzkiste</h3><span class="cost-label">Kostenfreie Workshops</span><p>Das vom Bundesministerium des Innern geförderte Projekt unterstützt die Talente geflüchteter Kinder und Jugendlicher mit außerschulischer kultureller Bildung und kostenlosen Workshops. Laufzeit: Februar 2024 bis Dezember 2026. Kontakt: Jana Kiselev.</p><a class="text-link" href="#kontakt">Teilnahme erfragen ↗</a></div></article>
+<div class="project-side">
+<article class="project-small"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/camp.jpg"/><div><span class="tag">Ferien &amp; Freizeit</span><h3>Ausflüge &amp; Camps</h3><p>Mehrmals jährlich finden kreative Ausflüge und Camps von drei bis sieben Tagen statt. Ehrenamtliche begleiten die Teilnehmenden; Fachreferent*innen gestalten die Inhalte.</p><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="project-small"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/together.jpg"/><div><span class="tag">Begegnung</span><h3>Internationale Jugendbegegnungen</h3><p>Für 2026 nennt der Verein eine durch Tandem geförderte Jugendbegegnung mit Tschechien.</p><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article>
+<article class="project-small"><img alt="Foto aus dem bereitgestellten Connect-Bildmaterial" loading="lazy" src="images/activities.jpg"/><div><span class="tag">Frühförderung</span><h3>Brückenangebot</h3><span class="cost-label">Kostenfrei</span><p>Kostenfreies Angebot für Vorschulkinder in zwei Gruppen mit ausgebildeten pädagogischen Fachkräften. Telefonische Anmeldung zur Warteliste möglich.</p><a class="text-link" href="#kontakt">Teilnahme erfragen ↗</a></div></article>
+<article class="project-small"><img alt="Illustratives Foto aus dem Connect-Bildmaterial" loading="lazy" src="images/group.jpg"/><div><span class="tag">Freizeit</span><h3>Offener Treff</h3><p>Kinder und Jugendliche können unter ehrenamtlicher Aufsicht gemeinsam spielen, basteln und Zeit verbringen.</p><a class="text-link" href="#kontakt">Teilnahme &amp; Kosten erfragen ↗</a></div></article></div>
+</div><p style="font-size:12px;color:#666873;margin-top:12px">Die Fotos zeigen allgemeine Einblicke in das Vereinsleben.</p>
+</div>
+</section>
+<section class="section soft" id="ueber-uns">
+<div class="container">
+<div class="about-grid mission-intro">
+<div class="about-visual"><img alt="Einblicke in das Vereinsleben von Connect" loading="lazy" src="images/overview.jpg"/></div>
+<div class="about-copy"><div class="kicker">Über Connect e.V. · Wer wir sind</div><h2>Vielfalt leben. Gemeinschaft gestalten.</h2>
+<p>Connect e.V. ist ein im Saarland tätiger, freiheitlich-demokratischer, überparteilicher und überkonfessioneller Verein, der die Glaubensgrundsätze jedes Einzelnen achtet und wahrt.</p>
+<h3>Unser Vereinszweck</h3><p>Der Zweck des Vereins ist die Förderung der Jugendhilfe, der Erziehung und Bildung sowie der Hilfe für Flüchtlinge, Aussiedler*innen und Spätaussiedler*innen. Darüber hinaus fördert der Verein internationale Gesinnung, Toleranz auf allen Gebieten der Kultur und den Völkerverständigungsgedanken.</p></div></div>
+<div class="mission-focus" id="arbeitsschwerpunkte"><div class="kicker">Unsere Arbeit</div><h2>Arbeitsschwerpunkte</h2><div class="mission-grid"><div class="mission-item"><span class="mission-mark" style="background:var(--blue)" aria-hidden="true"></span><h3>Außerschulische Bildungsarbeit</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--green)" aria-hidden="true"></span><h3>Integrationsarbeit</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--orange)" aria-hidden="true"></span><h3>Freizeitgestaltung</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--purple)" aria-hidden="true"></span><h3>Kulturarbeit</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--pink)" aria-hidden="true"></span><h3>Internationale Begegnung</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--red)" aria-hidden="true"></span><h3>Interkulturelle und grenzüberschreitende Jugendarbeit</h3></div><div class="mission-item"><span class="mission-mark" style="background:var(--yellow)" aria-hidden="true"></span><h3>Globales Lernen</h3></div></div></div>
+<div class="mission-bottom"><article class="mission-panel"><div class="kicker">Leitbild</div><h3>Unser Selbstverständnis</h3><p>Die Arbeit des Vereins soll dazu beitragen, dass sich Kinder und Jugendliche zu kritikfähigen, verantwortungsbewussten, Verantwortung übernehmenden und bewusst handelnden Mitbürger*innen unserer Gesellschaft entwickeln können.</p></article>
+<article class="mission-panel" id="mitgliedschaften"><div class="kicker">Mitgliedschaften &amp; Vernetzung</div><h3>Gemeinsam vernetzt</h3><div class="membership"><b>VRJD JunOst, Bundesverband e.V.</b><span>Mitgliedschaft</span></div><div class="membership"><b>djo – Deutsche Jugend in Europa e.V.</b><span>Mitgliedschaft über den VRJD JunOst</span></div><p>Connect e.V. strebt darüber hinaus die Zusammenarbeit mit allen Organisationen, Institutionen und Vereinen an, die in der Integrationsarbeit tätig sind.</p></article></div>
+</div></section>
+<section class="section" id="menschen">
+<div class="container">
+<div class="section-head"><div><div class="kicker">Menschen hinter Connect</div><h2>Deine Ansprechpartnerin</h2></div><p>Kontakt zu Connect e.V.</p></div>
+<div class="person">
+<div class="person-portrait"><img alt="Jana Kiselev – bereitgestelltes Foto" src="images/jana.jpg"/></div>
+<div class="person-copy"><span class="tag">Ansprechpartnerin · Projekt Schatzkiste</span><h3>Jana Kiselev</h3><p>Jana Kiselev ist die auf der Vereinswebsite genannte Kontaktperson und Ansprechpartnerin für das Projekt „Schatzkiste“.</p><a class="text-link" href="mailto:connect.e.v.saar@gmail.com?subject=Anfrage%20an%20Connect%20e.V.">Kontakt aufnehmen ↗</a></div>
+</div>
+</div>
+</section>
+<section class="cta">
+<div class="container cta-inner"><div><div class="kicker" style="color:#f4c334">Sei dabei</div><h2>Gute Ideen wachsen, wenn Menschen zusammenkommen.</h2><p>Du möchtest teilnehmen, mithelfen oder mit Connect zusammenarbeiten? Wir freuen uns auf deine Nachricht.</p></div><a class="btn btn-color" href="#kontakt">Connect kontaktieren ↗</a></div>
+</section>
+<section class="section" id="kontakt">
+<div class="container contact-grid">
+<div><div class="kicker">Wir sind für dich da</div><h2>Kontakt &amp; Besuch</h2><p style="color:var(--muted);font-size:14px;margin-top:15px">Du möchtest mehr über unsere Angebote erfahren oder dich anmelden? Melde dich bei uns – wir helfen dir gerne weiter.</p>
+<div class="contact-list">
+<div class="contact-item"><div class="contact-icon">⌖</div><div><b>Connect e.V.</b><small>Saarburger Str. 2, 66115 Saarbrücken<br/>Haupteingang Büro: Koblenzer Str.</small></div></div>
+<div class="contact-item"><div class="contact-icon">✉</div><div><b><a href="mailto:connect.e.v.saar@gmail.com">connect.e.v.saar@gmail.com</a></b><small>E-Mail</small></div></div>
+<div class="contact-item"><div class="contact-icon">☎</div><div><b><a href="tel:+4917672470928">+49 176 724 709 28</a></b><small>Telefon</small></div></div>
+</div>
+</div>
+<div class="contact-card"><h3>Was möchtest du wissen?</h3><p>Schreib uns eine E-Mail. Nenne gerne das Alter des Kindes und das Angebot, für das du dich interessierst. Bitte sende zunächst keine sensiblen personenbezogenen Daten.</p><a class="btn btn-dark" href="mailto:connect.e.v.saar@gmail.com?subject=Anfrage%20an%20Connect%20e.V.">E-Mail schreiben ↗</a><p style="font-size:11px;margin-top:20px">Angebote, freie Plätze, Zeiten, Teilnahmebedingungen und mögliche Kosten bitte aktuell direkt beim Verein erfragen.</p></div>
+</div>
+</section>
+</main>
+<section class="section soft" id="unterstuetzung"><div class="container"><div class="section-head"><div><div class="kicker">Förderung</div><h2>Unterstützung</h2></div></div><div class="funders"><div class="funder"><img alt="Bundesministerium des Innern / Gesellschaftlicher Zusammenhalt" src="images/foerderer-1.png"/></div><div class="funder"><img alt="Regionalverband Saarbrücken" src="images/foerderer-2.png"/></div><div class="funder"><img alt="Deutsche Stiftung für Engagement und Ehrenamt" src="images/foerderer-3.png"/></div><div class="funder"><img alt="Aktion Mensch" src="images/foerderer-4.png"/></div><div class="funder"><img alt="Menschen stärken Menschen" src="images/foerderer-5.png"/></div><div class="funder"><img alt="Gefördert vom: Bundesministerium für Familie, Senioren, Frauen und Jugend" src="images/foerderer-6.png"/></div></div></div></section><footer>
+<div class="container">
+<div class="footer-top"><a href="#start"><img alt="Connect e.V." class="footer-logo" src="images/connect-logo.png"/></a><div class="footer-links"><a href="#ueber-uns">Über uns</a><a href="#angebote">Angebote</a><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a><a href="https://www.connect-junost.eu/impressum" rel="noopener" target="_blank">Impressum</a><a href="https://www.connect-junost.eu/dsgvo" rel="noopener" target="_blank">Datenschutz</a></div></div>
+<div class="footer-bottom"><span>© <span id="year"></span> Connect e.V. · Saarbrücken</span><span>Kreativ. Tolerant. Offen. Aktiv.</span></div>
+</div>
+</footer>
+<script>
+function toggleMenu(){
+ const panel=document.getElementById('mobilePanel');
+ const btn=document.querySelector('.menu-btn');
+ const open=panel.classList.toggle('open');
+ btn.setAttribute('aria-expanded',String(open));
+ btn.textContent=open?'×':'☰';
+}
+const header=document.querySelector('header');
+function updateHeader(){header.classList.toggle('scrolled',window.scrollY>24)}
+window.addEventListener('scroll',updateHeader,{passive:true});updateHeader();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
